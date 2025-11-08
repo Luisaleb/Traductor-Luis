@@ -1,49 +1,57 @@
 :root{
-  --bg:#eef6fb;
-  --card:#ffffff;
-  --muted:#6b7280;
-  --accent:#2563eb;
-  --accent-600:#1e40af;
-  --success:#10b981;
+  /* Paleta y constantes */
+  --bg:#0d1117;
+  --card:#161b22;
+  --muted:#8b949e;
+  --accent:#00b341; 
+  --accent-600:#009836;
+  --success:#00ff88;
   --danger:#ef4444;
-  --glass: rgba(255,255,255,0.6);
   --radius:12px;
-  --shadow: 0 6px 18px rgba(16,24,40,0.08);
-  --glass-shadow: 0 8px 30px rgba(2,6,23,0.06);
+  --shadow:0 6px 18px rgba(0,0,0,0.4);
 }
 
+/* Reinicio y base */
 *{box-sizing:border-box}
 html,body{
   height:100%;
   margin:0;
-  font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background: linear-gradient(180deg, var(--bg), #f7fbff);
-  color:#111827;
+  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:#e6edf3;
   -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
 }
 
-/* Centered page container */
+/* Contenedor principal */
 .container{
   max-width:1000px;
   margin:36px auto;
   padding:28px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.7), var(--glass));
+  background:var(--card);
   border-radius:var(--radius);
-  box-shadow:var(--glass-shadow);
-  backdrop-filter: blur(6px);
+  box-shadow:var(--shadow);
 }
 
-/* Header */
+/* Título */
 h1{
-  margin:0 0 18px 0;
+  text-align: center;
+  margin:0 0 18px;
   font-size:1.6rem;
   font-weight:600;
-  color:#0f172a;
-  letter-spacing:-0.2px;
+  color:#ffffff;
+}
+h2 {
+ text-align: center; 
 }
 
-/* Form layout */
+h3 {
+ text-align: center;;
+}
+div{
+  text-align: center;
+}
+
+/* Formulario */
 .formulario{
   display:flex;
   flex-wrap:wrap;
@@ -52,68 +60,61 @@ h1{
   justify-content:center;
   margin-bottom:18px;
 }
+.form-group{display:flex;gap:8px;align-items:center}
 
-/* Inputs & Selects */
-input[type="text"],
-input[type="search"],
-textarea,
-select{
+/* Inputs y selects */
+input[type="text"],input[type="search"],textarea,select{
   appearance:none;
-  border:1px solid rgba(15,23,42,0.06);
-  background: linear-gradient(180deg, #fff, #fbfdff);
+  border:1px solid rgba(255,255,255,0.1);
+  background:#0e141b;
   padding:10px 12px;
   border-radius:10px;
   width:220px;
-  transition:box-shadow .18s, transform .12s, border-color .12s;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
-  font-size:0.95rem;
-  color:#0f172a;
+  font-size:.95rem;
+  color:#e6edf3;
   outline:none;
+  transition:box-shadow .18s,transform .12s,border-color .12s;
 }
-input:focus,
-textarea:focus,
-select:focus{
+input:focus,textarea:focus,select:focus{
   border-color:var(--accent);
-  box-shadow:0 6px 20px rgba(37,99,235,0.12);
+  box-shadow:0 0 10px rgba(0,255,128,.25);
   transform:translateY(-1px);
 }
 
-/* Buttons */
+/* Botones */
 button{
   cursor:pointer;
   padding:10px 14px;
   border-radius:10px;
   border:none;
   font-weight:600;
-  color:white;
+  color:#fff;
   background:linear-gradient(180deg,var(--accent),var(--accent-600));
-  box-shadow: 0 6px 18px rgba(37,99,235,0.12);
-  transition:transform .12s, box-shadow .12s, opacity .12s;
+  box-shadow:0 6px 18px rgba(0,255,128,.15);
+  transition:transform .12s,box-shadow .12s,opacity .12s;
 }
-button:hover{ transform:translateY(-2px); box-shadow:0 10px 30px rgba(37,99,235,0.16); }
-button:active{ transform:translateY(0); opacity:0.95; }
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(0,255,128,.25);
+}
+button:active{transform:translateY(0);opacity:.95}
 
-/* Secondary button */
+/* Este es el Botón secundario */
 .btn-ghost{
   background:transparent;
-  color:var(--accent-600);
-  border:1px solid rgba(37,99,235,0.12);
+  color:var(--accent);
+  border:1px solid rgba(0,255,128,0.3);
   box-shadow:none;
 }
 
-/* Small helpers */
-.form-group{ display:flex; gap:8px; align-items:center; }
-
-/* Table container for responsive scrolling */
+/*  aqui esta la tabla  responsive */
 .table-wrapper{
   width:100%;
   margin-top:18px;
   overflow:auto;
   border-radius:10px;
-  box-shadow: var(--shadow);
+  box-shadow:var(--shadow);
 }
-
-/* Table styling */
 table{
   width:100%;
   border-collapse:collapse;
@@ -121,60 +122,46 @@ table{
   background:var(--card);
 }
 thead th{
-  text-align:left;
   padding:12px 14px;
-  font-size:0.85rem;
+  font-size:.85rem;
   text-transform:uppercase;
-  letter-spacing:0.06em;
-  color: #fff;
-  background: linear-gradient(90deg, var(--accent), var(--accent-600));
-  border-bottom: 2px solid rgba(0,0,0,0.04);
+  letter-spacing:.06em;
+  color:#fff;
+  background:linear-gradient(90deg,var(--accent-600),var(--accent));
+  border-bottom:2px solid rgba(255,255,255,.05);
 }
 tbody td{
   padding:12px 14px;
   vertical-align:middle;
-  color:#111827;
-  border-bottom:1px solid rgba(15,23,42,0.06);
-  font-size:0.95rem;
+  color:#e6edf3;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  font-size:.95rem;
 }
 
-/* Zebra rows and hover */
-tbody tr:nth-child(even){ background:linear-gradient(180deg, rgba(245,247,250,0.6), rgba(255,255,255,0.6)); }
-tbody tr:hover{ background:linear-gradient(90deg, rgba(37,99,235,0.03), rgba(99,102,241,0.03)); transform: translateZ(0); }
-
-/* Rounded corners for first/last cells */
-thead th:first-child{ border-top-left-radius:10px; }
-thead th:last-child{ border-top-right-radius:10px; }
-tbody tr:last-child td:first-child{ border-bottom-left-radius:10px; }
-tbody tr:last-child td:last-child{ border-bottom-right-radius:10px; }
-
-/* Small text, muted */
-.small{ font-size:0.85rem; color:var(--muted); }
-
-/* Empty state */
-.empty{
-  padding:24px;
-  text-align:center;
-  color:var(--muted);
+/* Aqui las filas alternas y hover */  
+tbody tr:nth-child(even){
+  background:rgba(255,255,255,0.03);
+}
+tbody tr:hover{
+  background:rgba(0,255,128,0.05);
 }
 
-/* Responsive tweaks */
-@media (max-width:720px){
-  .container{ padding:16px; margin:18px; }
-  input[type="text"], select{ width:100%; }
-  .formulario{ flex-direction:column; gap:12px; }
-  table{ min-width:600px; font-size:0.92rem; }
-}
+/*  Y aqui para los bordes redondeados */
+thead th:first-child{border-top-left-radius:10px}
+thead th:last-child{border-top-right-radius:10px}
+tbody tr:last-child td:first-child{border-bottom-left-radius:10px}
+tbody tr:last-child td:last-child{border-bottom-right-radius:10px}
 
-/* Utility for success/error badges */
+/*  y el texto pequeño y badges */
+.small{font-size:.85rem;color:var(--muted)}
+.empty{padding:24px;text-align:center;color:var(--muted)}
 .badge{
   display:inline-block;
   padding:6px 10px;
   border-radius:999px;
-  font-size:0.8rem;
+  font-size:.8rem;
   color:#fff;
   background:var(--muted);
 }
-.badge.success{ background:var(--success); }
-.badge.danger{ background:var(--danger); }
-
+.badge.success{background:var(--success)}
+.badge.danger{background:var(--danger)}

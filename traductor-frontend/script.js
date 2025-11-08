@@ -84,7 +84,7 @@ async function eliminarPalabra(id) {
   cargarPalabras();
 }
 
-// 🔍 Traducir palabra
+//Traducir palabra
 async function buscarTraduccion() {
   const palabra = document.getElementById('buscar').value.trim().toLowerCase();
   const direccion = document.getElementById('direccion').value;

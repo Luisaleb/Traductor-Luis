@@ -1,38 +1,39 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <title>Traductor Español a Inglés</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <h1>Traductor Español a Inglés</h1>
-<h2>Introduce aqui las palabras que quieres guardar para el traductor </h2>
-  <section class="formulario">
-    <input type="text" id="espanol" placeholder="Palabra en Español">
-    <input type="text" id="ingles" placeholder="Palabra en Inglés">
-    <button onclick="agregarPalabra()">Agregar</button>
-  </section>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Traductor Español a Inglés</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Traductor Español a Inglés</h1>
+    <h2>Introduce aquí las palabras que quieres guardar para el traductor</h2>
 
-  <hr>
+    <section class="formulario">
+      <input type="text" id="espanol" placeholder="Palabra en Español" />
+      <input type="text" id="ingles" placeholder="Palabra en Inglés" />
+      <button onclick="agregarPalabra()">Agregar</button>
+    </section>
 
-  <h2>Traducir palabra</h2>
-  <div class="buscador">
-    <input type="text" id="buscar" placeholder="Escribe una palabra">
-    <select id="direccion">
-      <option value="es-en">Español → Inglés</option>
-      <option value="en-es">Inglés → Español</option>
-    </select>
-    <button onclick="buscarTraduccion()">Traducir</button>
-  </div>
+    <hr />
 
-  <p id="resultado"></p>
+    <h2>Traducir palabra</h2>
+    <div class="traductor">
+      <input type="text" id="buscar" placeholder="Escribe una palabra" />
+      <select id="direccion">
+        <option value="es-en">Español a Inglés</option>
+        <option value="en-es">Inglés a Español</option>
+      </select>
+      <button onclick="buscarTraduccion()">Traducir</button>
+    </div>
 
-  <hr>
+    <p id="resultado"></p>
 
-  <h2>Lista de Palabras</h2>
-  <table id="tabla"></table>
+    <hr />
 
-  <script src="script.js"></script>
-</body>
+    <h2>Lista de Palabras</h2>
+    <table id="tabla"></table>
+
+    <script src="script.js"></script>
+  </body>
 </html>
