@@ -65,5 +65,5 @@ app.get('/api/traducir/:palabra', async (req, res) => {
   }
 });
 
-// aqui es donde el server empieza a escuchar 
+// aqui pone la app en linea localmente
 app.listen(3000, () => console.log("Servidor corriendo en http://localhost:3000"));
